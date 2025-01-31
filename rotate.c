@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 13:56:55 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/01/31 15:35:41 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/01/31 16:54:29 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	rotate(t_element **stack)
 	t_element	*first;
 	t_element	*last;
 
-	if (stack = NULL || !*stack == NULL || (*stack)->next == NULL)
+	if (stack == NULL || !*stack == NULL || (*stack)->next == NULL)
 		return ;
 	first = *stack;
 	last = find_last_node(*stack);
@@ -49,3 +49,11 @@ void	rr(t_element **a, t_element **b, bool checker)
 	if (checker == NULL)
 		write(1, "rr\n", 3);
 }
+
+/*
+📌 Résumé de rotate en mode swap
+1️⃣ On stocke first (le premier élément de la pile).
+2️⃣ On met first en dernier en modifiant last->next.
+3️⃣ On met first->next = NULL pour le marquer comme dernier.
+4️⃣ Le deuxième élément devient le premier (*stack = first->next).
+*/
