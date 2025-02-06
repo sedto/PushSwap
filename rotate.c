@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 13:56:55 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/01/31 16:54:29 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/04 13:21:57 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,24 +28,24 @@ static void	rotate(t_element **stack)
 	first->next = NULL;
 }
 
-void	ra(t_element **a, bool checker)
+void	ra(t_element **stack_a, bool checker)
 {
-	rotate(a);
+	rotate(stack_a);
 	if (checker == NULL)
 		write(1, "ra\n", 3);
 }
 
-void	rb(t_element **b, bool checker)
+void	rb(t_element **stack_b, bool checker)
 {
-	rotate(b);
+	rotate(stack_b);
 	if (checker == NULL)
 		write(1, "rb\n", 3);
 }
 
-void	rr(t_element **a, t_element **b, bool checker)
+void	rr(t_element **stack_a, t_element **stack_b, bool checker)
 {
-	rotate(a);
-	rotate(b);
+	rotate(stack_a);
+	rotate(stack_b);
 	if (checker == NULL)
 		write(1, "rr\n", 3);
 }
