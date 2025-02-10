@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 13:56:58 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/01/31 17:14:40 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/10 17:15:09 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,14 @@ static void	rev_rotate(t_element **stack)
 void	rra(t_element **stack_a, bool checker)
 {
 	rev_rotate(stack_a);
-	if (checker == NULL)
+	if (!checker)
 		write(1, "rra\n", 4);
 }
 
 void	rrb(t_element **stack_b, bool checker)
 {
 	rev_rotate(stack_b);
-	if (checker == NULL)
+	if (!checker)
 		write(1, "rrb\n", 4);
 }
 
@@ -44,7 +44,7 @@ void	rrr(t_element **stack_a, t_element **stack_b, bool checker)
 {
 	rev_rotate(stack_a);
 	rev_rotate(stack_b);
-	if (checker == NULL)
+	if (!checker)
 		write(1, "rrr\n", 4);
 }
 /*

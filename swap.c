@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 13:56:45 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/01/31 17:44:39 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/10 17:14:48 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,14 @@ static void	swap(t_element **top)
 void	sa(t_element **stack_a, bool checker)
 {
 	swap(stack_a);
-	if (checker == NULL)
+	if (!checker)
 		write(1, "sa\n", 3);
 }
 
 void	sb(t_element **stack_b, bool checker)
 {
 	swap(stack_b);
-	if (checker == NULL)
+	if (!checker)
 		write(1, "sb\n", 3);
 }
 
@@ -48,7 +48,7 @@ void	ss(t_element **stack_a, t_element **stack_b, bool checker)
 {
 	swap(stack_a);
 	swap(stack_b);
-	if (checker == NULL)
+	if (!checker)
 		write(1, "ss\n", 3);
 }
 /*

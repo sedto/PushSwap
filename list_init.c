@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 14:04:20 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 15:42:22 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/10 15:57:10 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,5 +96,5 @@ bool	list_sorted(t_element *list)
 			return (false);
 		list = list->next;
 	}
-	retrun (true);
+	return (true);
 }
