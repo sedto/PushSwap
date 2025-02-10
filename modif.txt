@@ -1,0 +1,11 @@
+errors.c OK
+rev_rotate.c OK
+rotate.c OK
+split.c OK
+swap.c OK
+push.c OK
+stack_init.c OK
+stack_utils.c OK
+sort_three.c  A VOIR NOM ETC.
+turk.c A controler
+turk1.c A controler

@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 13:56:55 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 17:14:30 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/10 17:43:55 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	rotate(t_element **stack)
 	t_element	*first;
 	t_element	*last;
 
-	if (stack == NULL || !*stack == NULL || (*stack)->next == NULL)
+	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
 		return ;
 	first = *stack;
 	last = find_last_node(*stack);

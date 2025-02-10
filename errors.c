@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/06 14:34:18 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 16:11:55 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/10 18:31:11 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,36 +19,36 @@ void	free_str_array(char **arr)
 {
 	int	i;
 
-	i = 0;
+	i = -1;
 	if (!arr || !arr[0])
 		return ;
 	while (arr[i])
 	{
-		free(arr[i]);
+		free(arr[i++]);
 		i++;
 	}
-	free(arr);
+	free(arr - 1);
 }
 
 /*
 free a linked list for stack a or stack b 
 when the program is done or an error has occured
 */
-void	free_list(t_element **list)
+void	free_stack(t_element **stack)
 {
 	t_element	*cur;
 	t_element	*tmp;
 
-	if (!list)
+	if (!stack)
 		return ;
-	cur = *list;
+	cur = *stack;
 	while (cur)
 	{
 		tmp = cur->next;
 		free(cur);
 		cur = tmp;
 	}
-	*list = NULL;
+	*stack = NULL;
 }
 
 /*
@@ -91,6 +91,8 @@ check if there is a number dupplicate in the stack a
 */
 int	check_duplicate(t_element *a, int nbr)
 {
+	if (a == NULL)
+		return (0);
 	while (a)
 	{
 		if (a->value == nbr)

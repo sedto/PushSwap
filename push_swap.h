@@ -5,18 +5,18 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/31 14:27:51 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/01/31 15:17:30 by dibsejra         ###   ########.fr       */
+/*   Created: 2025/02/06 14:32:41 by dibsejra          #+#    #+#             */
+/*   Updated: 2025/02/10 18:58:26 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <unistd.h>
 # include <stdlib.h>
-# include <stdbool.h>
 # include <limits.h>
+# include <stdbool.h>
+# include <unistd.h>
 
 typedef struct s_element
 {
