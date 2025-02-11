@@ -6,6 +6,6 @@ swap.c OK
 push.c OK
 stack_init.c OK
 stack_utils.c OK
-sort_three.c  A VOIR NOM ETC.
-turk.c A controler
+sort_three.c  OK
+turk.c OK
 turk1.c A controler

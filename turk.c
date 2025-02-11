@@ -3,125 +3,101 @@
 /*                                                        :::      ::::::::   */
 /*   turk.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/10 18:51:01 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 18:51:10 by dibsejra         ###   ########.fr       */
+/*   Created: 2025/02/11 17:16:06 by dibsejra          #+#    #+#             */
+/*   Updated: 2025/02/12 00:01:21 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Met à jour les positions et l'état par rapport à la médiane pour 
-** chaque élément de la liste
-*/
-void	update_node_positions(t_element *list)
+void	finish_rotation(t_element **stack,
+					t_element *top_node,
+					char stack_name)
 {
-	int	position;
-	int	median;
-
-	if (!list)
-		return ;
-	position = 0;
-	median = list_length(list) / 2;
-	while (list)
+	while (*stack != top_node)
 	{
-		list->current_position = position;
-		list->above_median = (position <= median);
-		list = list->next;
-		position++;
-	}
-}
-
-/*
-** Trouve pour chaque élément de B son nœud cible optimal dans A
-*/
-static void	find_target_nodes(t_element *a, t_element *b)
-{
-	t_element	*curr_a;
-	t_element	*target;
-	long		best_value;
-
-	while (b)
-	{
-		best_value = LONG_MAX;
-		target = NULL;
-		curr_a = a;
-		while (curr_a)
+		if (stack_name == 'a')
 		{
-			if (curr_a->value > b->value && curr_a->value < best_value)
-			{
-				best_value = curr_a->value;
-				target = curr_a;
-			}
-			curr_a = curr_a->next;
+			if (top_node->above_median)
+				ra(stack, false);
+			else
+				rra(stack, false);
 		}
-		if (target)
-			b->target_node = target;
-		else
-			b->target_node = find_smallest(a);
-		b = b->next;
-	}
-}
-
-/*
-** Calcule les coûts de déplacement pour chaque élément de B vers A
-*/
-void	calculate_move_costs(t_element *a, t_element *b)
-{
-	int	len_a;
-	int	len_b;
-
-	len_a = list_length(a);
-	len_b = list_length(b);
-	while (b)
-	{
-		if (b->above_median)
-			b->push_price = b->current_position;
-		else
-			b->push_price = len_b - b->current_position;
-		if (b->target_node->above_median)
-			b->push_price += b->target_node->current_position;
-		else
-			b->push_price += len_a - b->target_node->current_position;
-		b = b->next;
-	}
-}
-
-/*
-** Identifie l'élément de B le moins coûteux à déplacer
-*/
-void	find_cheapest_move(t_element *b)
-{
-	t_element	*cheapest;
-	long		min_cost;
-
-	if (!b)
-		return ;
-	min_cost = LONG_MAX;
-	cheapest = NULL;
-	while (b)
-	{
-		if (b->push_price < min_cost)
+		else if (stack_name == 'b')
 		{
-			min_cost = b->push_price;
-			cheapest = b;
+			if (top_node->above_median)
+				rb(stack, false);
+			else
+				rrb(stack, false);
 		}
-		b = b->next;
 	}
-	if (cheapest)
-		cheapest->cheapest = true;
 }
 
-/*
-** Initialise toutes les informations nécessaires pour le tri
-*/
-void	init_nodes(t_element *a, t_element *b)
+static void	rotate_stacks(t_element **a,
+						t_element **b,
+						t_element *cheapest_node)
 {
-	update_node_positions(a);
-	update_node_positions(b);
-	find_target_nodes(a, b);
-	calculate_move_costs(a, b);
-	find_cheapest_move(b);
+	while (*a != cheapest_node->target_node
+		&& *b != cheapest_node)
+		rr(a, b, false);
+	update_node_positions(*a);
+	update_node_positions(*b);
+}
+
+static void	reverse_rotate_stacks(t_element **a,
+						t_element **b,
+						t_element *cheapest_node)
+{
+	while (*a != cheapest_node->target_node
+		&& *b != cheapest_node)
+		rrr(a, b, false);
+	update_node_positions(*a);
+	update_node_positions(*b);
+}
+
+void	move_nodes(t_element **a, t_element **b)
+{
+	t_element	*cheapest_node;
+
+	cheapest_node = get_cheapest(*b);
+	if (cheapest_node->above_median
+		&& cheapest_node->target_node->above_median)
+		rotate_stacks(a, b, cheapest_node);
+	else if (!(cheapest_node->above_median)
+		&& !(cheapest_node->target_node->above_median))
+		reverse_rotate_stacks(a, b, cheapest_node);
+	finish_rotation(b, cheapest_node, 'b');
+	finish_rotation(a, cheapest_node->target_node, 'a');
+	pa(a, b, false);
+}
+
+void	sort_stack(t_element **a, t_element **b)
+{
+	t_element	*smallest;
+	int				len_a;
+
+	len_a = list_length(*a);
+	if (len_a == 5)
+		handle_five(a, b);
+	else
+	{
+		while (len_a-- > 3)
+			pb(b, a, false);
+	}
+	sort_three(a);
+	while (*b)
+	{
+		list_init(*a, *b);
+		move_nodes(a, b);
+	}
+	update_node_position(*a);
+	smallest = find_smallest(*a);
+	if (smallest->above_median)
+		while (*a != smallest)
+			ra(a, false);
+	else
+		while (*a != smallest)
+			rra(a, false);
 }
