@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/06 14:34:18 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 18:31:11 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/12 15:11:38 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ void	free_str_array(char **arr)
 	while (arr[i])
 	{
 		free(arr[i++]);
-		i++;
 	}
 	free(arr - 1);
 }
@@ -58,7 +57,7 @@ and write Error\n
 */
 void	handle_error(t_element **a, char **argv, bool flag)
 {
-	free_list(a);
+	free_stack(a);
 	if (flag)
 		free_str_array(argv);
 	write(2, "Error\n", 6);

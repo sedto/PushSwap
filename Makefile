@@ -1,38 +1,73 @@
-NAME = push_swap
-CC = cc
-CFLAGS = -Wall -Wextra -Werror
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/02/12 15:10:42 by dibsejra          #+#    #+#              #
+#    Updated: 2025/02/12 15:17:14 by dibsejra         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
 
-SRCS = \
-	main.c \
-	errors.c \
-	list_init.c \
-	list_utils.c \
-	push.c \
-	rev_rotate.c \
-	rotate.c \
-	split.c \
-	swap.c \
-	tiny_sort.c \
-	big_destroyer_command.c \
-	big_destroyer_init.c \
-	handle_five.c
+# ---- Nom du programme ----
+NAME        = push_swap
 
-OBJS = $(SRCS:.c=.o)
-DEPS = push_swap.h
+# ---- Compilateur et flags ----
+CC          = cc
+CFLAGS      = -Wall -Wextra -Werror
 
+# ---- Headers ----
+HEADERS     = push_swap.h
+
+# ---- Dossiers ----
+OBJ_DIR     = obj
+
+# ---- Sources et Objets ----
+SRCS        = errors.c \
+              main.c \
+              push.c \
+              rev_rotate.c \
+              rotate.c \
+              sort_three.c \
+              split.c \
+              stack_init.c \
+              stack_utils.c \
+              swap.c \
+              turk.c \
+              turk1.c
+
+OBJS        = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
+
+# ---- Couleurs ----
+GREEN       = \033[32m
+RED         = \033[31m
+RESET       = \033[0m
+
+# ---- Règles principales ----
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+$(OBJ_DIR):
+	@mkdir -p $(OBJ_DIR)
 
-%.o: %.c $(DEPS)
-	$(CC) $(CFLAGS) -c $< -o $@
+$(NAME): $(OBJ_DIR) $(OBJS)
+	@echo "$(GREEN)[Édition des liens]$(RESET)"
+	@$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+	@echo "$(GREEN)[Programme $(NAME) créé]$(RESET)"
 
+# ---- Compilation des .o ----
+$(OBJ_DIR)/%.o: %.c $(HEADERS)
+	@$(CC) $(CFLAGS) -c $< -o $@
+	@echo "$(GREEN)Compilé :$(RESET) $<"
+
+# ---- Nettoyage ----
 clean:
-	rm -f $(OBJS)
+	@echo "$(RED)[Suppression du dossier obj]$(RESET)"
+	@rm -rf $(OBJ_DIR)
 
 fclean: clean
-	rm -f $(NAME)
+	@echo "$(RED)[Suppression de $(NAME)]$(RESET)"
+	@rm -f $(NAME)
 
 re: fclean all
 

@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 18:32:40 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 18:37:32 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/12 15:01:58 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ int	list_length(t_element *list)
 	int	len;
 
 	if (!list)
-		return (NULL);
+		return (0);
 	len = 0;
 	while (list)
 	{

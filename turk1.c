@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   turk1.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 18:51:01 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/12 00:07:53 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/12 15:20:13 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,6 @@ void	calculate_move_costs(t_element *a, t_element *b)
 		b = b->next;
 	}
 }
-// POTENTIEL ERREUR ICI A VOIR LORS DES TESTS
 
 /*
 ** Identifie l'élément de B le moins coûteux à déplacer
@@ -114,7 +113,6 @@ void	find_cheapest_move(t_element *b)
 	if (cheapest)
 		cheapest->cheapest = true;
 }
-// A verifier egalement ici bug probablement venant d'ici
 
 /*
 ** Initialise toutes les informations nécessaires pour le tri

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   turk.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/11 17:16:06 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/12 00:01:21 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/12 15:12:01 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ void	move_nodes(t_element **a, t_element **b)
 
 void	sort_stack(t_element **a, t_element **b)
 {
-	t_element	*smallest;
+	t_element		*smallest;
 	int				len_a;
 
 	len_a = list_length(*a);
@@ -89,10 +89,10 @@ void	sort_stack(t_element **a, t_element **b)
 	sort_three(a);
 	while (*b)
 	{
-		list_init(*a, *b);
+		init_nodes(*a, *b);
 		move_nodes(a, b);
 	}
-	update_node_position(*a);
+	update_node_positions(*a);
 	smallest = find_smallest(*a);
 	if (smallest->above_median)
 		while (*a != smallest)

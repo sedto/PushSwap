@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/11 16:51:27 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/11 17:45:49 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/02/12 15:06:06 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,10 @@ int	main(int argc, char **argv)
 	{
 		if (list_length(a) == 2)
 			sa(&a, false);
-		else if (stack_len(a) == 3)
+		else if (list_length(a) == 3)
 			sort_three(&a);
 		else
 			sort_stack(&a, &b);
 	}
-	free_stack(&a, &b);
-			
-	}
+	free_stack (&a);
+}
