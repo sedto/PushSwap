@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/06 16:32:41 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 18:28:55 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/11 17:00:40 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,31 +65,50 @@ static char	*ft_strndup(char *str, int size)
 	return (word);
 }
 
+/* Process a single word in ft_split */
+static int	process_word(char **list, char *str, int *i, char sep)
+{
+	int	start;
+	int	words;
+
+	words = 0;
+	while (str[*i] == sep)
+		(*i)++;
+	start = *i;
+	while (str[*i] && str[*i] != sep)
+		(*i)++;
+	if (*i > start)
+	{
+		list[words] = ft_strndup(str + start, *i - start);
+		if (!list[words])
+			return (-1);
+		words++;
+	}
+	return (words);
+}
+
 char	**ft_split(char *str, char sep)
 {
 	char	**list;
 	int		i;
-	int		start;
 	int		words;
+	int		total_words;
 
-	list = (char **)malloc((count_words(str, sep) + 1) * sizeof(char *));
+	total_words = count_words(str, sep);
+	list = (char **)malloc((total_words + 1) * sizeof(char *));
 	if (!list)
 		return (NULL);
 	i = 0;
 	words = 0;
-	while (str[i])
+	while (str[i] && words < total_words)
 	{
-		while (str[i] == sep)
-			i++;
-		start = i;
-		while (str[i] && str[i] != sep)
-			i++;
-		if (i > start)
+		if (process_word(list + words, str, &i, sep) == -1)
 		{
-			list[words] = ft_strndup(str + start, i - start);
-			if (!list[words++])
-				return (free_list(list, words), NULL);
+			free_list(list, words);
+			return (NULL);
 		}
+		words++;
 	}
-	return (list[words] = NULL, list);
+	list[words] = NULL;
+	return (list);
 }
