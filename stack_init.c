@@ -3,19 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   stack_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 18:38:16 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/11 17:17:35 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 13:01:41 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
- * Convertit une chaîne en long avec gestion des dépassements
- * Prend en compte les signes + et - et les espaces
- */
+/* String to long with overflow check */
 static long	ft_atol(const char *str)
 {
 	long	result;
@@ -39,10 +36,7 @@ static long	ft_atol(const char *str)
 	return (result * sign);
 }
 
-/*
- * Initialise la liste principale à partir des arguments
- * Vérifie la syntaxe, les doublons et les dépassements
- */
+/* Creates stack from args with validation */
 void	list_init(t_element **a, char **argv, bool is_split)
 {
 	long	num;

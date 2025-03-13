@@ -6,12 +6,13 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 13:56:45 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 17:14:48 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 13:02:10 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+/* Exchanges top two elements */
 static void	swap(t_element **top)
 {
 	t_element	*first;
@@ -30,6 +31,7 @@ static void	swap(t_element **top)
 	*top = second;
 }
 
+/* Swaps top two elements of stack A */
 void	sa(t_element **stack_a, bool checker)
 {
 	swap(stack_a);
@@ -37,6 +39,7 @@ void	sa(t_element **stack_a, bool checker)
 		write(1, "sa\n", 3);
 }
 
+/* Swaps top two elements of stack B */
 void	sb(t_element **stack_b, bool checker)
 {
 	swap(stack_b);
@@ -44,6 +47,7 @@ void	sb(t_element **stack_b, bool checker)
 		write(1, "sb\n", 3);
 }
 
+/* Swaps top elements of both stacks */
 void	ss(t_element **stack_a, t_element **stack_b, bool checker)
 {
 	swap(stack_a);
@@ -51,11 +55,3 @@ void	ss(t_element **stack_a, t_element **stack_b, bool checker)
 	if (!checker)
 		write(1, "ss\n", 3);
 }
-/*
-📌 Résumé de swap() :
-1️⃣ On stocke `first` (l'ancien sommet de la pile `top`).
-2️⃣ On stocke `second` (le deuxième élément, qui va devenir le premier).
-3️⃣ On met `first->next` sur `third` pour le détacher de `second`.
-4️⃣ On échange `first` et `second` en mettant à jour `prev` et `next`.
-5️⃣ `top` pointe maintenant sur `second`, qui est le nouveau sommet de la pile.
-*/

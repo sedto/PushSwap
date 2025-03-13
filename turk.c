@@ -6,12 +6,13 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/11 17:16:06 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/12 15:12:01 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 13:03:32 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+/* Completes rotation to bring target node to top */
 void	finish_rotation(t_element **stack,
 					t_element *top_node,
 					char stack_name)
@@ -35,6 +36,7 @@ void	finish_rotation(t_element **stack,
 	}
 }
 
+/* Double rotation optimization */
 static void	rotate_stacks(t_element **a,
 						t_element **b,
 						t_element *cheapest_node)
@@ -46,6 +48,7 @@ static void	rotate_stacks(t_element **a,
 	update_node_positions(*b);
 }
 
+/* Double reverse rotation optimization */
 static void	reverse_rotate_stacks(t_element **a,
 						t_element **b,
 						t_element *cheapest_node)
@@ -57,6 +60,7 @@ static void	reverse_rotate_stacks(t_element **a,
 	update_node_positions(*b);
 }
 
+/* Executes optimal moves sequence */
 void	move_nodes(t_element **a, t_element **b)
 {
 	t_element	*cheapest_node;
@@ -73,6 +77,7 @@ void	move_nodes(t_element **a, t_element **b)
 	pa(a, b, false);
 }
 
+/* Executes optimal moves sequence */
 void	sort_stack(t_element **a, t_element **b)
 {
 	t_element		*smallest;

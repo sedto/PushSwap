@@ -6,12 +6,13 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 13:56:58 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 17:43:11 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 12:56:16 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+/* Bottom element becomes top element */
 static void	rev_rotate(t_element **stack)
 {
 	t_element	*last;
@@ -26,6 +27,7 @@ static void	rev_rotate(t_element **stack)
 	*stack = last;
 }
 
+/* Reverse rotates stack A */
 void	rra(t_element **stack_a, bool checker)
 {
 	rev_rotate(stack_a);
@@ -33,6 +35,7 @@ void	rra(t_element **stack_a, bool checker)
 		write(1, "rra\n", 4);
 }
 
+/* Reverse rotates stack B */
 void	rrb(t_element **stack_b, bool checker)
 {
 	rev_rotate(stack_b);
@@ -40,6 +43,7 @@ void	rrb(t_element **stack_b, bool checker)
 		write(1, "rrb\n", 4);
 }
 
+/* Reverse rotates both stacks */
 void	rrr(t_element **stack_a, t_element **stack_b, bool checker)
 {
 	rev_rotate(stack_a);
@@ -47,11 +51,3 @@ void	rrr(t_element **stack_a, t_element **stack_b, bool checker)
 	if (!checker)
 		write(1, "rrr\n", 4);
 }
-/*
-📌 Résumé de rev_rotate() en mode swap :
-1️⃣ On stocke `last` (le dernier élément de la pile).
-2️⃣ On met `last` en premier en modifiant `last->next = *stack`.
-3️⃣ On met `*stack->prev = last` pour relier l'ancien premier à `last`.
-4️⃣ Le dernier élément devient la nouvelle tête (`*stack = last`).
-5️⃣ On met `last->prev = NULL` pour finaliser la modification.
-*/

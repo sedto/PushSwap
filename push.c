@@ -6,12 +6,13 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 13:57:01 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/10 17:15:17 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 12:55:40 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+/* Moves top element from src stack to dest stack */
 static void	push(t_element **dest, t_element **src)
 {
 	t_element	*top_src;
@@ -36,6 +37,7 @@ static void	push(t_element **dest, t_element **src)
 	}
 }
 
+/* Pushes from B to A */
 void	pa(t_element **stack_a, t_element **stack_b, bool checker)
 {
 	push(stack_a, stack_b);
@@ -43,19 +45,10 @@ void	pa(t_element **stack_a, t_element **stack_b, bool checker)
 		write(1, "pa\n", 3);
 }
 
+/* Pushes from A to B */
 void	pb(t_element **stack_b, t_element **stack_a, bool checker)
 {
 	push(stack_b, stack_a);
 	if (!checker)
 		write(1, "pb\n", 3);
 }
-/*
-📌 Résumé de push() :
-1️⃣ On vérifie si `src` est vide, si oui, on ne fait rien.
-2️⃣ On stocke `top_src` (l'ancien sommet de `src`).
-3️⃣ On met `src` sur le deuxième élément (`*src = (*src)->next`).
-4️⃣ Si `src` n'est pas vide, on met `prev` du nouveau sommet à `NULL`.
-5️⃣ On détache `top_src` en mettant `prev = NULL`.
-6️⃣ Si `dest` est vide, `top_src` devient le premier élément.
-7️⃣ Sinon, `top_src` est ajouté en haut de `dest`, et les liens sont mis à jour.
-*/

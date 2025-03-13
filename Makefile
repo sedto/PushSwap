@@ -6,24 +6,19 @@
 #    By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/12 15:10:42 by dibsejra          #+#    #+#              #
-#    Updated: 2025/02/12 15:17:14 by dibsejra         ###   ########.fr        #
+#    Updated: 2025/03/13 13:05:54 by dibsejra         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-# ---- Nom du programme ----
 NAME        = push_swap
 
-# ---- Compilateur et flags ----
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror
 
-# ---- Headers ----
 HEADERS     = push_swap.h
 
-# ---- Dossiers ----
 OBJ_DIR     = obj
 
-# ---- Sources et Objets ----
 SRCS        = errors.c \
               main.c \
               push.c \
@@ -39,12 +34,11 @@ SRCS        = errors.c \
 
 OBJS        = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
-# ---- Couleurs ----
+# Colors
 GREEN       = \033[32m
 RED         = \033[31m
 RESET       = \033[0m
 
-# ---- Règles principales ----
 all: $(NAME)
 
 $(OBJ_DIR):
@@ -55,12 +49,10 @@ $(NAME): $(OBJ_DIR) $(OBJS)
 	@$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 	@echo "$(GREEN)[Programme $(NAME) créé]$(RESET)"
 
-# ---- Compilation des .o ----
 $(OBJ_DIR)/%.o: %.c $(HEADERS)
 	@$(CC) $(CFLAGS) -c $< -o $@
 	@echo "$(GREEN)Compilé :$(RESET) $<"
 
-# ---- Nettoyage ----
 clean:
 	@echo "$(RED)[Suppression du dossier obj]$(RESET)"
 	@rm -rf $(OBJ_DIR)

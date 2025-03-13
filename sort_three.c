@@ -3,19 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sort_three.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 18:11:50 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/11 17:24:29 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 12:57:37 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
- * Vérifie si une pile est triée dans l'ordre croissant
- * Retourne true si la pile est triée, false sinon
- */
+/* Checks if stack is in ascending order */
 bool	is_stack_sorted(t_element *stack)
 {
 	if (!stack)
@@ -29,10 +26,7 @@ bool	is_stack_sorted(t_element *stack)
 	return (true);
 }
 
-/*
- * Trouve l'élément avec la plus grande valeur dans la pile
- * Retourne un pointeur vers le plus grand élément
- */
+/* Returns pointer to max value element */
 t_element	*find_max_element(t_element *stack)
 {
 	int			max_value;
@@ -54,10 +48,7 @@ t_element	*find_max_element(t_element *stack)
 	return (max_node);
 }
 
-/*
- * Trie une pile de trois éléments de manière optimisée
- * Utilise une stratégie basée sur la position du plus grand élément
- */
+/* Sorts stack with 3 elements */
 void	sort_three(t_element **a)
 {
 	t_element	*max_node;
@@ -73,10 +64,7 @@ void	sort_three(t_element **a)
 		sa(a, false);
 }
 
-/*
- * Gère le tri de cinq éléments en utilisant deux piles
- * Pousse les deux plus grands éléments vers B, trie A, puis fusionne
- */
+/* Special case handler for 5 elements */
 void	handle_five(t_element **a, t_element **b)
 {
 	while (list_length(*a) > 3)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/06 16:32:41 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/11 17:00:40 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 12:59:58 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,7 @@ static int	process_word(char **list, char *str, int *i, char sep)
 	return (words);
 }
 
+/* Splits string by separator */
 char	**ft_split(char *str, char sep)
 {
 	char	**list;

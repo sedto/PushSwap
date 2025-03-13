@@ -6,16 +6,13 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 18:32:40 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/12 15:01:58 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 13:01:01 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
- * Trouve et retourne le dernier élément de la liste.
- * Important pour les opérations d'ajout et de rotation.
- */
+/* Returns pointer to last node */
 t_element	*find_last_node(t_element *list)
 {
 	if (!list)
@@ -25,10 +22,7 @@ t_element	*find_last_node(t_element *list)
 	return (list);
 }
 
-/*
- * Ajoute un nouvel élément à la fin de la liste.
- * Initialise tous les champs avec des valeurs par défaut.
- */
+/* Adds new node at end of list */
 void	append_node(t_element **list, int value)
 {
 	t_element	*new_node;
@@ -57,10 +51,7 @@ void	append_node(t_element **list, int value)
 	new_node->prev = last;
 }
 
-/*
- * Trouve l'élément avec la plus petite valeur dans la liste.
- * Utilisé pour le tri et la recherche de positions optimales.
- */
+/* Returns pointer to minimum value node */
 t_element	*find_smallest(t_element *list)
 {
 	t_element	*smallest_node;
@@ -82,10 +73,7 @@ t_element	*find_smallest(t_element *list)
 	return (smallest_node);
 }
 
-/*
- * Calcule et retourne la longueur de la liste.
- * Essentiel pour les calculs de position et les optimisations.
- */
+/* Counts nodes in list */
 int	list_length(t_element *list)
 {
 	int	len;
@@ -101,10 +89,7 @@ int	list_length(t_element *list)
 	return (len);
 }
 
-/*
- * Trouve et retourne le nœud marqué comme le moins coûteux à déplacer.
- * Utilisé dans l'algorithme de tri pour optimiser les mouvements.
- */
+/* Returns cheapest node to move */
 t_element	*get_cheapest(t_element *list)
 {
 	if (!list)

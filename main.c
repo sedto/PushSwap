@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/11 16:51:27 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/11 17:40:38 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 12:54:40 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+/* Selects appropriate sorting method based on stack size */
 static void	handle_sort(t_element **a, t_element **b)
 {
 	if (list_length(*a) == 2)
@@ -37,6 +38,7 @@ static void	handle_sort(t_element **a, t_element **b)
 	}
 }
 
+/* Creates stack from input arguments */
 static int	init_stack(t_element **a, int argc, char **argv, bool *is_split)
 {
 	char	**split_args;

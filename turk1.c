@@ -6,16 +6,13 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 18:51:01 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/02/12 15:20:13 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/13 13:04:14 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Met à jour les positions et l'état par rapport à la médiane pour 
-** chaque élément de la liste
-*/
+/* Updates position values and median flags */
 void	update_node_positions(t_element *list)
 {
 	int	position;
@@ -34,9 +31,7 @@ void	update_node_positions(t_element *list)
 	}
 }
 
-/*
-** Trouve pour chaque élément de B son nœud cible optimal dans A
-*/
+/* Identifies optimal insertion points */
 static void	find_target_nodes(t_element *a, t_element *b)
 {
 	t_element	*curr_a;
@@ -65,9 +60,7 @@ static void	find_target_nodes(t_element *a, t_element *b)
 	}
 }
 
-/*
-** Calcule les coûts de déplacement pour chaque élément de B vers A
-*/
+/* Determines move cost for each element */
 void	calculate_move_costs(t_element *a, t_element *b)
 {
 	int	len_a;
@@ -89,9 +82,7 @@ void	calculate_move_costs(t_element *a, t_element *b)
 	}
 }
 
-/*
-** Identifie l'élément de B le moins coûteux à déplacer
-*/
+/* Selects least costly element to move */
 void	find_cheapest_move(t_element *b)
 {
 	t_element	*cheapest;
@@ -114,9 +105,7 @@ void	find_cheapest_move(t_element *b)
 		cheapest->cheapest = true;
 }
 
-/*
-** Initialise toutes les informations nécessaires pour le tri
-*/
+/* Prepares all data for sorting decisions */
 void	init_nodes(t_element *a, t_element *b)
 {
 	update_node_positions(a);
