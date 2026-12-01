@@ -1,226 +1,123 @@
 # Push Swap
 
-A sorting algorithm implementation using only two stacks and a limited set of operations. This project is part of the 42 School curriculum and focuses on algorithmic efficiency and optimization.
+*42 Lausanne project, written in C. Sort numbers with two stacks and as few instructions as possible.*
 
-## Table of Contents
-- [About](#about)
-- [Algorithm: The Turk Approach](#algorithm-the-turk-approach)
-- [Project Structure](#project-structure)
-- [Compilation & Usage](#compilation--usage)
-- [Implementation Details](#implementation-details)
-- [What I Learned](#what-i-learned)
-- [Challenges Faced](#challenges-faced)
-- [Performance](#performance)
+![A messy stack of bars becoming a sorted one](docs/hero.jpg)
 
-## About
+## In short
 
-Push_swap is a sorting algorithm project that challenges you to sort data using two stacks (A and B) with a minimal number of operations. The goal is to sort integers in stack A in ascending order using only the following operations:
+**The project.** The numbers start in stack A. Stack B is empty. You can only use eleven instructions, and the program must print the ones that leave A sorted, smallest on top.
 
-| Operation | Description |
-|-----------|-------------|
-| `sa` | Swap the first two elements at the top of stack A |
-| `sb` | Swap the first two elements at the top of stack B |
-| `ss` | `sa` and `sb` at the same time |
-| `pa` | Push the first element of stack B to stack A |
-| `pb` | Push the first element of stack A to stack B |
-| `ra` | Rotate stack A (shift up all elements by 1) |
-| `rb` | Rotate stack B (shift up all elements by 1) |
-| `rr` | `ra` and `rb` at the same time |
-| `rra` | Reverse rotate stack A (shift down all elements by 1) |
-| `rrb` | Reverse rotate stack B (shift down all elements by 1) |
-| `rrr` | `rra` and `rrb` at the same time |
+**What I built.** `push_swap`, based on the **Turk algorithm**: at each step it works out which value is the cheapest to move, and moves that one.
 
-## Algorithm: The Turk Approach
+**What I learned.**
 
-I implemented the **Turk Algorithm**, a cost-based optimization strategy that minimizes the number of moves required to sort the stack.
+| Topic | In practice |
+|---|---|
+| Algorithms | a greedy strategy: take the cheapest move now |
+| Data structures | stacks as doubly linked lists, with computed data cached in each node |
+| Cost | counting rotations, and moving both stacks at once when possible |
+| Robustness | checking the input: non-numbers and duplicates are rejected |
 
-### Core Concept
+![push_swap sorting 100 numbers](docs/sorting.gif)
 
-The algorithm works by:
+*A real run on 100 numbers, replayed from the instructions the program printed (one frame every 4 instructions). A is on the left, B on the right.*
 
-1. **Initial Setup**: Push all elements except 3 to stack B (or handle special cases for 2-5 elements)
-2. **Base Case**: Sort the remaining 3 elements in stack A using `sort_three()`
-3. **Cost Analysis**: For each element in stack B, calculate the "cost" to push it back to its correct position in stack A
-4. **Optimal Moves**: Repeatedly move the "cheapest" element (lowest cost) from B to A
-5. **Final Rotation**: Rotate stack A to place the smallest element at the top
+---
 
-### Cost Calculation
+## The instructions
 
-For each element in stack B, the algorithm calculates:
-- **Position cost in B**: How many rotations to bring it to the top
-- **Target cost in A**: How many rotations to position its target node at the top
-- **Total cost**: Sum of both costs, considering optimization for double rotations (`rr`/`rrr`)
+| Instruction | Effect |
+|---|---|
+| `sa` `sb` `ss` | swap the top two values of A, of B, or of both |
+| `pa` `pb` | push the top of B onto A, or the top of A onto B |
+| `ra` `rb` `rr` | rotate up: the top value goes to the bottom |
+| `rra` `rrb` `rrr` | rotate down: the bottom value comes to the top |
 
-The element with the lowest total cost is moved first.
+---
 
-### Target Node Selection
+## The algorithm
 
-For each element in B, the algorithm finds its "target" in stack A:
-- The target is the smallest element in A that is still larger than the current B element
-- If no such element exists, the target is the smallest element in A
+![The Turk algorithm in four steps](docs/turk.svg)
 
-This ensures elements are inserted in the correct sorted position.
+For every value waiting in B:
 
-## Project Structure
+1. **Find its target** in A: the closest bigger value, or the smallest one if nothing is bigger.
+2. **Count the cost**: the rotations needed to bring the value and its target to the top. A value in the upper half rotates up (`ra` / `rb`), otherwise it rotates down (`rra` / `rrb`).
+3. **Move the cheapest one.** When both stacks must turn the same way, `rr` or `rrr` turns them together.
 
-```
-.
-├── push_swap.h          # Main header with struct and function declarations
-├── main.c               # Entry point and sorting dispatcher
-├── turk.c               # Main Turk algorithm logic
-├── turk1.c              # Node initialization and cost calculation
-├── sort_three.c         # Special cases (2-3 elements) and utilities
-├── stack_init.c         # Stack creation and initialization
-├── stack_utils.c        # Stack manipulation utilities
-├── errors.c             # Input validation and error handling
-├── split.c              # String splitting for single-argument input
-├── push.c               # Push operations (pa, pb)
-├── swap.c               # Swap operations (sa, sb, ss)
-├── rotate.c             # Rotate operations (ra, rb, rr)
-├── rev_rotate.c         # Reverse rotate operations (rra, rrb, rrr)
-└── Makefile             # Compilation rules
-```
+Two and three values have their own short solutions. With five, the two smallest go to B first.
 
-## Compilation & Usage
-
-### Build
-
-```bash
-make
-```
-
-This creates the `push_swap` executable.
-
-### Run
-
-```bash
-# Single argument (space-separated)
-./push_swap "3 2 1 5 4"
-
-# Multiple arguments
-./push_swap 3 2 1 5 4
-
-# With negative numbers
-./push_swap -5 2 0 -1 8
-```
-
-### Clean
-
-```bash
-make clean   # Remove object files
-make fclean  # Remove object files and executable
-make re      # Rebuild from scratch
-```
-
-## Implementation Details
-
-### Data Structure
+Each node keeps what the algorithm needs:
 
 ```c
 typedef struct s_element
 {
-    int                 value;              // Integer value
-    int                 current_position;   // Index in stack
-    int                 push_price;         // Move cost
-    bool                above_median;       // Position flag for optimization
-    bool                cheapest;           // Flag for cheapest element
-    struct s_element    *target_node;       // Target position in other stack
-    struct s_element    *next;              // Next element
-    struct s_element    *prev;              // Previous element
+    int                 value;
+    int                 current_position;
+    int                 push_price;     // cost of moving this value
+    bool                above_median;   // rotate up or down?
+    bool                cheapest;
+    struct s_element    *target_node;   // where it belongs in the other stack
+    struct s_element    *next;
+    struct s_element    *prev;
 }   t_element;
 ```
 
-This circular doubly-linked list structure allows efficient rotation operations and bi-directional traversal.
+---
 
-### Key Functions
+## Results
 
-**turk1.c**:
-- `update_node_positions()`: Updates indices and median flags
-- `find_target_nodes()`: Identifies optimal insertion points
-- `calculate_move_costs()`: Computes push costs for all elements
-- `find_cheapest_move()`: Selects the minimum-cost element
+![Distribution of the number of instructions](docs/results.svg)
 
-**turk.c**:
-- `move_nodes()`: Executes the optimal move sequence
-- `sort_stack()`: Main sorting loop implementing the Turk algorithm
-- `finish_rotation()`: Brings target element to top efficiently
-
-**sort_three.c**:
-- `sort_three()`: Hardcoded optimal solution for 3 elements (max 2 moves)
-- `handle_five()`: Special optimization for 5 elements
-
-### Edge Cases Handled
-
-- Empty input
-- Single element
-- Already sorted stack
-- Reverse sorted stack
-- Duplicates (error)
-- Non-numeric input (error)
-- Integer overflow (INT_MIN/INT_MAX edge case)
-
-## What I Learned
-
-### Algorithm Design
-- **Cost-based optimization**: Understanding how to evaluate and compare different move sequences
-- **Greedy approaches**: Making locally optimal choices that lead to global optimization
-- **Target selection**: Finding the right insertion point using comparative logic
-
-### Data Structures
-- **Circular doubly-linked lists**: Efficient for rotation operations without array copying
-- **Metadata storage**: Using struct fields to cache computed values (position, cost, flags)
-
-### Performance Optimization
-- **Double rotation detection**: Using `rr`/`rrr` when both stacks need rotation in the same direction
-- **Median-based optimization**: Choosing between rotate and reverse rotate based on position
-- **Special case handling**: Optimized paths for small inputs (2, 3, 5 elements)
-
-### C Programming
-- **Memory management**: Proper allocation/deallocation of dynamic linked lists
-- **Pointer manipulation**: Navigating and modifying complex linked structures
-- **Input parsing**: Handling various input formats (single string vs multiple args)
-- **Error handling**: Validating input and preventing memory leaks on errors
-
-### Problem-Solving
-- **Complexity analysis**: Understanding O(n²) behavior and accepting it for this problem size
-- **Trade-offs**: Balancing code simplicity vs. move count optimization
-- **Debugging strategies**: Visualizing stack states and operation sequences
-
-## Challenges Faced
-
-### 1. Understanding the Turk Algorithm
-Initially, I struggled to grasp how the cost calculation worked, especially with double rotations. Breaking it down into separate functions (`calculate_move_costs`, `find_target_nodes`) helped me understand each component.
-
-### 2. Edge Case: INT_MIN and INT_MAX Together
-When both INT_MIN and INT_MAX appear in a 2-element stack, standard comparison logic breaks due to integer overflow. I added a special check in `main.c:20-27` to handle this case.
-
-### 3. Memory Leaks on Error
-Ensuring all allocated memory was freed when errors occurred (especially with the split input) required careful tracking of the `is_split` flag and proper cleanup in error paths.
-
-### 4. Circular List Navigation
-Implementing circular doubly-linked lists was tricky at first. I had to carefully maintain `next`/`prev` pointers during push/pop operations to avoid segfaults.
-
-### 5. Optimizing for Small Inputs
-Finding the optimal hardcoded solutions for 2 and 3 elements required drawing out all possible permutations and their minimal move sequences.
-
-### 6. Double Rotation Logic
-Detecting when both stacks need rotation in the same direction (to use `rr` or `rrr` instead of separate `ra`/`rb`) was complex. The key insight was checking if both nodes are above/below median.
-
-## Performance
-
-The implementation achieves the following approximate move counts:
-
-| Stack Size | Average Moves | 42 School Requirement |
-|------------|---------------|----------------------|
-| 3          | ≤ 2           | ≤ 3                  |
-| 5          | ≤ 12          | ≤ 12                 |
-| 100        | ~700          | < 900 (5 pts), < 700 (4 pts) |
-| 500        | ~5500         | < 7000 (5 pts), < 5500 (4 pts) |
-
-The Turk algorithm provides consistent O(n²) performance with good practical results for the required test sizes.
+| Input | Runs | Average | Worst |
+|---|---|---|---|
+| 3 values | all 6 orders | | 2 |
+| 5 values | all 120 orders | | 10 |
+| 100 random values | 500 | 610 | 696 |
+| 500 random values | 200 | 5477 | 5852 |
 
 ---
 
-**Author**: sedto
-**School**: 42 Lausanne
-**Date**: February - March 2025
+## Try it
+
+```bash
+make
+./push_swap 2 1 3 6 5 8      # or as one string: ./push_swap "2 1 3 6 5 8"
+```
+
+```text
+pb pb pb sa pa pa ra pa rra        (printed one per line)
+```
+
+Count the instructions, or check the result with the checker provided by 42 (Linux only), in bash:
+
+```bash
+ARG="4 67 3 87 23"
+./push_swap $ARG | wc -l
+./push_swap $ARG | ./checker_linux $ARG     # prints OK
+```
+
+Invalid input prints `Error`:
+
+```bash
+./push_swap 1 2 2
+./push_swap 1 two 3
+```
+
+---
+
+## Project layout
+
+| Files | Role |
+|---|---|
+| `main.c` | entry point, picks the sorting method |
+| `turk.c`, `turk1.c` | targets, costs and moves |
+| `sort_three.c` | small stacks |
+| `push.c`, `swap.c`, `rotate.c`, `rev_rotate.c` | the eleven instructions |
+| `stack_init.c`, `stack_utils.c` | building and reading the stacks |
+| `split.c`, `errors.c` | input parsing and errors |
+
+---
+
+*More of my 42 projects: [Minishell](https://github.com/sedto/Minishell) · [Philosophers](https://github.com/sedto/Philo) · [So Long](https://github.com/sedto/So_Long) · [C++98 modules](https://github.com/sedto/CPP-98) · [NetPractice](https://github.com/sedto/NetPratice)*
